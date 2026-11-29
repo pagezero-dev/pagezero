@@ -201,12 +201,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          set -o pipefail
           if [ "$APP_ENV" = "production" ]; then
             bun run deploy --mode production
             url=$(bun -e 'import { getConfig } from "./packages/config/index.ts"; console.log(getConfig("production").core.websiteUrl)')
           else
-            url=$(bunx cf previews deploy --prebuilt --mode preview | jq -r '.preview_urls[0] // .deployment_urls[0]')
+            set -o pipefail
+            url=$(bunx cf previews deploy --prebuilt --mode preview | tee /dev/stderr | jq -r '.preview_urls[0] // .deployment_urls[0]')
           fi
           echo "deployment-url=$url" >> "$GITHUB_OUTPUT"
 
