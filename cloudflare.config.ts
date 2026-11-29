@@ -7,7 +7,7 @@ import { getCloudflareConfig } from "./packages/config/cloudflare/index.ts"
  * Cloudflare Vite plugin adds every file imported here to
  * `server.fs.deny`, and the Worker loads `@/config` during `vite dev`.
  */
-function worker(mode?: string) {
+function worker(mode: string) {
   const cloudflare = getCloudflareConfig(mode)
   const dbMain = cloudflare.d1.find((database) => database.binding === "DB_MAIN")
   if (!dbMain) {

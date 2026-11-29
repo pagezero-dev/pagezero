@@ -1,13 +1,13 @@
 import type { CloudflareConfig } from "../../cloudflare/types.ts"
 
-const workerName = "pagezero"
+const workerName = "pagezero-production"
 
 const production: CloudflareConfig = {
   workerName,
   d1: [
     {
       binding: "DB_MAIN",
-      name: `${workerName}-production`,
+      name: workerName,
       id: "1e6b30f9-afaa-4368-8b76-06ed8d4fe737",
       migrationsDir: "./packages/db/main/migrations",
     },
