@@ -34,8 +34,9 @@ function worker(mode: string) {
       BETTER_AUTH_SECRET: bindings.secret(),
       OTP_SECRET: bindings.secret(),
       RESEND_API_KEY: bindings.secret(),
-      POLAR_ACCESS_TOKEN: bindings.secret(),
-      POLAR_WEBHOOK_SECRET: bindings.secret(),
+      // Polar is optional. Uncomment after `cf workers secrets update`.
+      // POLAR_ACCESS_TOKEN: bindings.secret(),
+      // POLAR_WEBHOOK_SECRET: bindings.secret(),
       CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret(),
       ...Object.fromEntries(
         cloudflare.d1
