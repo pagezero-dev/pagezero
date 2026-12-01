@@ -31,11 +31,10 @@ function worker(mode: string) {
         cloudflare.vars.CLOUDFLARE_TURNSTILE_PUBLIC_KEY,
       ),
       NEWSLETTER_SEGMENT_ID: bindings.text(cloudflare.vars.NEWSLETTER_SEGMENT_ID),
+      // Polar tokens are optional (see `packages/cloudflare/types.ts`).
       BETTER_AUTH_SECRET: bindings.secret(),
       OTP_SECRET: bindings.secret(),
       RESEND_API_KEY: bindings.secret(),
-      POLAR_ACCESS_TOKEN: bindings.secret(),
-      POLAR_WEBHOOK_SECRET: bindings.secret(),
       CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret(),
       ...Object.fromEntries(
         cloudflare.d1
