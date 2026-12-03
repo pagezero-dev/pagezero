@@ -6,7 +6,6 @@ export type D1DatabaseConfig = {
 }
 
 export type CloudflareConfig = {
-  workerName: string
   d1: D1DatabaseConfig[]
   vars: {
     CLOUDFLARE_TURNSTILE_PUBLIC_KEY: string
