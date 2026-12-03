@@ -1,7 +1,7 @@
 const production = {
   core: {
     supportEmail: "support@yourdomain.com",
-    websiteUrl: "https://pagezero-production.pagezero.workers.dev",
+    websiteUrl: "https://pagezero.pagezero.workers.dev",
     projectName: "Your App",
     darkMode: true,
     appTitle: "Your App - Your tagline here",
