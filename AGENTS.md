@@ -180,7 +180,7 @@ bun run deploy:production  # cf deploy --prebuilt --mode production
 bun run deploy:preview     # cf previews deploy --prebuilt --mode preview
 ```
 
-CI is `.github/workflows/deploy.yml` (check → unit → e2e → migrate → deploy → smoke). `main` is production; PRs are preview. `bun run build` is `vite build` (pass `--mode` for preview/e2e; the Vite plugin writes `.cloudflare/output/v1/`). Production deploy is `bun run deploy:production` (`cf deploy --prebuilt --mode production`). PR deploy is `bun run deploy:preview` (`cf previews deploy --prebuilt --mode preview`). Production smoke tests use `getConfig("production").core.websiteUrl`; preview smoke tests use `preview_urls` from `cf previews deploy` JSON. Local sign-in is `cf auth login`; CI uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `cf` loads `cloudflare.config.ts` with Node, not Bun.
+CI is `.github/workflows/deploy.yml` (check → unit → e2e → migrate → deploy → smoke). `main` is production; PRs are preview. `bun run build` is `vite build` (pass `--mode` for preview/e2e; the Vite plugin writes `.cloudflare/output/v1/`). Production deploy is `bun run deploy:production -- --force` (`cf deploy --prebuilt --mode production --force`) so dashboard secret edits do not abort CI. PR deploy is `bun run deploy:preview` (`cf previews deploy --prebuilt --mode preview`). Production smoke tests use `getConfig("production").core.websiteUrl`; preview smoke tests use `preview_urls` from `cf previews deploy` JSON. Local sign-in is `cf auth login`; CI uses `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `cf` loads `cloudflare.config.ts` with Node, not Bun.
 
 ## Environment
 

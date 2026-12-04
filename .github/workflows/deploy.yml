@@ -202,7 +202,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ "$APP_ENV" = "production" ]; then
-            bun run deploy:production
+            # Dashboard secret edits mark last_deployed_from=dash. Without
+            # --force, CI aborts on a D1 database_name the Workers API omits.
+            bun run deploy:production -- --force
             url=$(bun -e 'import { getConfig } from "./packages/config/index.ts"; console.log(getConfig("production").core.websiteUrl)')
           else
             set -o pipefail
