@@ -23,12 +23,12 @@ export const getConfirmPageData = createServerFn({ method: "GET" })
     }
   })
   .handler(async ({ data }) => {
-    if (!env.OTP_SECRET) {
-      throw new Error("OTP_SECRET is not set")
+    if (!env.BETTER_AUTH_SECRET) {
+      throw new Error("BETTER_AUTH_SECRET is not set")
     }
 
     const { email, expiresAt, signature } = data
-    const isValidLink = await verify(env.OTP_SECRET, { email, expiresAt }, signature)
+    const isValidLink = await verify(env.BETTER_AUTH_SECRET, { email, expiresAt }, signature)
 
     if (!isValidLink) {
       throw notFound()
@@ -44,13 +44,13 @@ export const getConfirmPageData = createServerFn({ method: "GET" })
 export const confirmFormAction = createServerFn({ method: "POST" })
   .validator((data: FormData) => parseFormData(confirmFormSchema, data))
   .handler(async ({ data }) => {
-    if (!env.OTP_SECRET) {
-      throw new Error("OTP_SECRET is not set")
+    if (!env.BETTER_AUTH_SECRET) {
+      throw new Error("BETTER_AUTH_SECRET is not set")
     }
 
     const { email, expiresAt, signature } = data
 
-    const isValid = await verify(env.OTP_SECRET, { email, expiresAt }, signature)
+    const isValid = await verify(env.BETTER_AUTH_SECRET, { email, expiresAt }, signature)
     if (!isValid) {
       throw new Error("Invalid confirmation link")
     }
