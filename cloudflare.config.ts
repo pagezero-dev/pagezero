@@ -32,7 +32,6 @@ function worker(mode: string) {
       ),
       NEWSLETTER_SEGMENT_ID: bindings.text(cloudflare.vars.NEWSLETTER_SEGMENT_ID),
       BETTER_AUTH_SECRET: bindings.secret(),
-      OTP_SECRET: bindings.secret(),
       RESEND_API_KEY: bindings.secret(),
       // Polar is optional. Uncomment after `cf workers secrets update`.
       // POLAR_ACCESS_TOKEN: bindings.secret(),

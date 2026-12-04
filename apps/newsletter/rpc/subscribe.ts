@@ -20,8 +20,8 @@ export const subscribeFormSchema = z.object({
 export const subscribeFormAction = createServerFn({ method: "POST" })
   .validator((data: FormData) => parseFormData(subscribeFormSchema, data))
   .handler(async ({ data }) => {
-    if (!env.OTP_SECRET) {
-      throw new Error("OTP_SECRET is not set")
+    if (!env.BETTER_AUTH_SECRET) {
+      throw new Error("BETTER_AUTH_SECRET is not set")
     }
 
     const { email, "cf-turnstile-response": turnstileResponse } = data
@@ -41,7 +41,7 @@ export const subscribeFormAction = createServerFn({ method: "POST" })
     }
 
     const expiresAt = expiresInMinutes(30)
-    const signature = await sign(env.OTP_SECRET, { email, expiresAt })
+    const signature = await sign(env.BETTER_AUTH_SECRET, { email, expiresAt })
     const confirmUrl = buildConfirmUrl(config.core.websiteUrl, {
       email,
       expiresAt,
