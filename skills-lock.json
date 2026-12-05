@@ -1,19 +1,33 @@
 {
-  "version": 2,
   "skills": {
+    "cf-cli": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "computedHash": "b06da96c11553c2ff3a8c51d7eebc07afb334726ffae7ab3d92bf987b23ef596",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
+    "cloudflare": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "computedHash": "b152ac907608cda7de4f67414315908d62583d50c83e182321cc52dc4f2a5850",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github"
+    },
     "pr-create": {
-      "source": "pagezero-dev/skills",
       "commit": "ea1ae05e76edf12652918f8f9f25cfbcdbea146d",
-      "sourceType": "github",
+      "computedHash": "bd4309caefa296891ccd317f8c5102c37b4431472be58a6d7bc67dbdf1d11fdc",
       "skillPath": "skills/pr-create/SKILL.md",
-      "computedHash": "bd4309caefa296891ccd317f8c5102c37b4431472be58a6d7bc67dbdf1d11fdc"
+      "source": "pagezero-dev/skills",
+      "sourceType": "github"
     },
     "pr-merge": {
-      "source": "pagezero-dev/skills",
       "commit": "ea1ae05e76edf12652918f8f9f25cfbcdbea146d",
-      "sourceType": "github",
+      "computedHash": "91bd2ef774afd4d4f09fb4111e3bfada8b67c0b19cbfb4105744a326ac6192a2",
       "skillPath": "skills/pr-merge/SKILL.md",
-      "computedHash": "91bd2ef774afd4d4f09fb4111e3bfada8b67c0b19cbfb4105744a326ac6192a2"
+      "source": "pagezero-dev/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
